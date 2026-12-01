@@ -1,0 +1,659 @@
+@import url('https://fonts.googleapis.com/css2?family=Nosifer&family=Creepster&display=swap');
+
+body {
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: black;
+    overflow-x: hidden;
+    overflow-y: auto;
+    font-family: 'Creepster', cursive;
+    color: #ff0000;
+    cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="60" height="100" viewBox="0 0 60 100"><circle cx="15" cy="15" r="6" fill="red"><animate attributeName="r" values="6;8;6" dur="0.5s" repeatCount="indefinite" /></circle><path d="M15 20 Q15 40 15 60" stroke="red" stroke-width="2" fill="none"><animate attributeName="d" values="M15 20 Q15 40 15 60;M15 20 Q17 50 15 90;M15 20 Q15 40 15 60" dur="1s" repeatCount="indefinite" /></path><text x="25" y="15" fill="white" font-size="10" font-family="Arial">HELP<animate attributeName="opacity" values="1;0;1" dur="0.3s" repeatCount="indefinite" /></text><circle cx="15" cy="60" r="3" fill="red"><animate attributeName="cy" values="20;100" dur="0.8s" repeatCount="indefinite" /><animate attributeName="opacity" values="1;0" dur="0.8s" repeatCount="indefinite" /></circle></svg>'), auto;
+    animation: realityShift 30s infinite linear, seizures 2s infinite alternate;
+    perspective: 1000px;
+}
+
+@keyframes seizures {
+    0% { background: #000; }
+    98% { background: #000; }
+    99% { background: #1a0000; }
+    100% { background: #440000; }
+}
+
+@keyframes realityShift {
+    0% { filter: hue-rotate(0deg); transform: rotate(0deg) scale(1); }
+    50% { filter: hue-rotate(180deg); transform: scale(1.05) rotate(-1deg); }
+    100% { filter: hue-rotate(360deg); transform: rotate(0deg) scale(1); }
+}
+
+.noise {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: url('https://media.giphy.com/media/oEI9uWUznW3pS/giphy.gif');
+    opacity: 0.03;
+    pointer-events: none;
+    z-index: 99;
+}
+
+/* Глітч для тексту через CSS */
+@keyframes textGlitch {
+    0%, 90% { transform: translate(0); text-shadow: none; }
+    91% { transform: translate(-1px, 1px); text-shadow: 1px 0 red; }
+    92% { transform: translate(1px, -1px); text-shadow: -1px 0 blue; }
+    93%, 100% { transform: translate(0); text-shadow: none; }
+}
+
+h1, p, label {
+    animation: textGlitch 2s infinite step-end;
+}
+
+/* Скример ефект через CSS */
+.screamer-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: url('https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExNHJqZnd6Znd6Znd6Znd6Znd6Znd6Znd6Znd6Znd6Znd6Znd6JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1n/3o7TKv9Q2YPFVqZ6mQ/giphy.gif') center/cover;
+    z-index: 1000;
+    opacity: 0;
+    pointer-events: none;
+    filter: contrast(2) brightness(0.5) invert(1);
+    animation: flashScreamer 8s infinite;
+}
+
+@keyframes flashScreamer {
+    0%, 98%, 100% { opacity: 0; }
+    99% { opacity: 0.6; transform: scale(1.2); }
+}
+
+
+body::after {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        radial-gradient(ellipse at 10% -10%, #ff0000 4px, transparent 8px),
+        radial-gradient(ellipse at 30% -5%, #880000 6px, transparent 12px),
+        radial-gradient(ellipse at 50% -15%, #ff0000 4px, transparent 10px),
+        radial-gradient(ellipse at 70% -8%, #aa0000 8px, transparent 15px),
+        radial-gradient(ellipse at 90% -12%, #ff0000 4px, transparent 8px);
+    background-size: 100% 120%;
+    pointer-events: none;
+    z-index: 101;
+    animation: bloodRain 2s infinite linear;
+    opacity: 0.8;
+}
+
+@keyframes bloodRain {
+    0% { background-position: 0 0; }
+    100% { background-position: 0 100vh; }
+}
+
+.card::after {
+    content: "HELP HELP HELP HELP HELP";
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    color: #ff0000;
+    font-size: 2rem;
+    white-space: nowrap;
+    animation: flowText 5s infinite linear;
+    opacity: 0.5;
+    pointer-events: none;
+}
+
+@keyframes flowText {
+    0% { transform: translateY(0) scaleY(1); opacity: 0.5; }
+    50% { transform: translateY(50px) scaleY(2); opacity: 0.8; }
+    100% { transform: translateY(100px) scaleY(1); opacity: 0; }
+}
+
+body::before {
+    content: "";
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, #330000 0%, #000000 70%);
+    animation: backgroundMove 10s infinite alternate linear;
+    z-index: -2;
+}
+
+@keyframes backgroundMove {
+    from { transform: translate(-2%, -2%) rotate(0deg); }
+    to { transform: translate(2%, 2%) rotate(45deg); }
+}
+
+.glitch-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: repeating-linear-gradient(0deg, rgba(0,0,0,0.1) 0px, rgba(0,0,0,0.1) 1px, transparent 1px, transparent 2px);
+    pointer-events: none;
+    z-index: 100;
+    opacity: 0.3;
+}
+
+.card {
+    background: rgba(20, 0, 0, 0.98);
+    padding: 40px;
+    border: 5px solid #550000;
+    box-shadow: 0 0 30px #880000;
+    max-width: 450px;
+    width: 90%;
+    text-align: center;
+    position: relative;
+    margin: 100px 0;
+    animation: drift 10s infinite alternate ease-in-out, tilt 10s infinite alternate linear;
+    transform-style: preserve-3d;
+    will-change: transform;
+}
+
+@keyframes tilt {
+    0% { transform: perspective(1000px) rotateX(0deg) rotateY(0deg); }
+    50% { transform: perspective(1000px) rotateX(10deg) rotateY(-10deg); }
+    100% { transform: perspective(1000px) rotateX(-10deg) rotateY(10deg); }
+}
+
+@keyframes drift {
+    0% { left: -5px; top: -5px; }
+    100% { left: 5px; top: 5px; }
+}
+
+@keyframes shake {
+    0% { transform: translate(1px, 1px) rotate(0deg) skew(0deg); filter: hue-rotate(0deg); }
+    10% { transform: translate(-1px, -2px) rotate(-1deg) skew(2deg); }
+    20% { transform: translate(-3px, 0px) rotate(1deg); filter: hue-rotate(90deg) contrast(2); }
+    30% { transform: translate(3px, 2px) rotate(0deg); }
+    40% { transform: translate(1px, -1px) rotate(1deg); filter: sepia(1); }
+    50% { transform: translate(-1px, 2px) rotate(-1deg); filter: invert(0.5); }
+    60% { transform: translate(-3px, 1px) rotate(0deg); }
+    70% { transform: translate(3px, 1px) rotate(-1deg); filter: blur(1px); }
+    80% { transform: translate(-1px, -1px) rotate(1deg); }
+    90% { transform: translate(1px, 2px) rotate(0deg); filter: saturate(5); }
+    100% { transform: translate(1px, -2px) rotate(-1deg); }
+}
+
+.blood-drop {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    text-shadow: 0 0 5px black;
+}
+
+h1 {
+    font-family: 'Nosifer', cursive;
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+    text-shadow: 5px 5px #000;
+    animation: bleed 2s infinite alternate, burnText 1s infinite alternate;
+}
+
+@keyframes burnText {
+    from { text-shadow: 0 0 10px #ff4500, 0 0 20px #ff8c00; }
+    to { text-shadow: 0 0 20px #ff0000, 0 0 40px #ff4500, 0 -10px 30px #ffff00; }
+}
+
+@keyframes bleed {
+    from { text-shadow: 0 0 5px #ff0000; color: #ff0000; }
+    to { text-shadow: 0 10px 20px #880000; color: #550000; transform: scale(1.1); }
+}
+
+.brand {
+    letter-spacing: 10px;
+    color: #888;
+    font-size: 0.8rem;
+    position: relative;
+}
+
+.brand::before {
+    content: "";
+    position: absolute;
+    top: 10px;
+    left: 50%;
+    width: 2px;
+    height: 0;
+    background: red;
+    box-shadow: 0 0 5px red;
+    animation: drip 4s infinite;
+}
+
+@keyframes drip {
+    0% { height: 0; opacity: 1; transform: translateX(-50%) scaleX(1); }
+    20% { height: 10px; opacity: 1; transform: translateX(-50%) scaleX(1.5); }
+    40% { height: 150px; opacity: 1; transform: translateX(-50%) scaleX(0.8); }
+    60% { height: 300px; opacity: 0.8; transform: translateX(-50%) scaleX(0.5); }
+    100% { height: 600px; opacity: 0; transform: translateX(-50%) scaleX(0.2); }
+}
+
+/* Додаткові краплі з картки */
+.card::before {
+    content: "";
+    position: absolute;
+    top: -5px;
+    left: 20%;
+    width: 4px;
+    height: 10px;
+    background: #ff0000;
+    border-radius: 0 0 5px 5px;
+    box-shadow: 0 0 10px #ff0000;
+    animation: dropFall 2s infinite ease-in;
+}
+
+.card::after {
+    content: "HELP HELP HELP HELP HELP";
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    color: #ff0000;
+    font-size: 2rem;
+    white-space: nowrap;
+    animation: flowText 5s infinite linear;
+    opacity: 0.5;
+    pointer-events: none;
+}
+
+/* Ефект капання для полів вводу */
+.field {
+    margin-bottom: 20px;
+    text-align: left;
+    position: relative;
+    overflow: visible;
+    animation: fieldChaos 20s infinite ease-in-out;
+}
+
+@keyframes fieldChaos {
+    0%, 100% { transform: translateX(0) skewX(0deg); }
+    50% { transform: translateX(2px) skewX(1deg); }
+}
+
+.field::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    right: 10px;
+    width: 3px;
+    height: 0;
+    background: #880000;
+    animation: dropFall 3s infinite 1s;
+}
+
+@keyframes dropFall {
+    0% { height: 0; top: 100%; opacity: 0; }
+    10% { height: 5px; top: 100%; opacity: 1; }
+    50% { height: 20px; top: 150%; opacity: 0.8; }
+    100% { height: 10px; top: 300%; opacity: 0; }
+}
+
+.field:hover {
+    transform: scale(1.05) rotate(1deg);
+    filter: drop-shadow(0 0 10px #ff00ff);
+}
+
+label {
+    display: block;
+    margin-bottom: 5px;
+}
+
+input {
+    width: 100%;
+    padding: 10px;
+    background: #111;
+    border: 1px solid #ff0000;
+    color: #0f0;
+    font-family: 'Courier New', Courier, monospace;
+    box-sizing: border-box;
+    outline: none;
+}
+
+input:focus {
+    background: #220000;
+    border-color: #ff00ff;
+    box-shadow: 0 0 10px #ff00ff;
+    animation: pulseBorder 1s infinite;
+}
+
+@keyframes distort {
+    0% { transform: skew(0deg); }
+    100% { transform: skew(2deg); }
+}
+
+@keyframes pulseBorder {
+    0% { border-color: #ff0000; }
+    50% { border-color: #00ff00; }
+    100% { border-color: #0000ff; }
+}
+
+.password-row {
+    display: flex;
+    gap: 5px;
+}
+
+.toggle {
+    background: #330000;
+    border: 1px solid #ff0000;
+    color: white;
+    cursor: pointer;
+    font-size: 1.2rem;
+}
+
+.toggle:hover {
+    background: #ff0000;
+    color: black;
+}
+
+.strength-track {
+    height: 10px;
+    background: #222;
+    margin-top: 5px;
+    border: 1px solid #444;
+}
+
+.strength-bar {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #ff0000, #ffff00, #00ff00);
+    transition: 0.5s;
+}
+
+.error {
+    color: #ff00ff;
+    font-size: 0.7rem;
+    font-style: italic;
+    display: block;
+    height: 15px;
+}
+
+.terms {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+}
+
+.submit-btn {
+    width: 100%;
+    padding: 15px;
+    background: #550000;
+    color: white;
+    border: none;
+    font-family: 'Nosifer', cursive;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: 0.2s;
+    margin-top: 20px;
+    box-shadow: 0 5px 0 #220000;
+    animation: firePulse 1.5s infinite alternate;
+}
+
+@keyframes firePulse {
+    0% { box-shadow: 0 0 10px #ff0000, 0 5px 0 #220000; background: #550000; }
+    100% { box-shadow: 0 0 30px #ff4500, 0 0 50px #ff8c00, 0 5px 0 #220000; background: #aa0000; transform: scale(1.05); }
+}
+
+.submit-btn:hover {
+    background: #ff0000;
+    color: black;
+    transform: translateY(2px) scale(1.1);
+    box-shadow: 0 3px 0 #220000, 0 0 20px #ffff00;
+}
+
+.submit-btn:active {
+    transform: translateY(5px);
+    box-shadow: none;
+}
+
+/* FIRE EFFECTS */
+.fire-container {
+    position: fixed;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 600px;
+    height: 150px;
+    z-index: -1;
+    pointer-events: none;
+}
+
+.fire {
+    position: absolute;
+    bottom: 0;
+    width: 100px;
+    height: 100px;
+    background: #ff4500;
+    border-radius: 50%;
+    opacity: 0.6;
+    animation: burn 3s infinite alternate;
+}
+
+.fire:nth-child(1) { left: 10%; background: #ff8c00; animation-delay: 0.2s; }
+.fire:nth-child(2) { left: 40%; background: #ff4500; animation-delay: 0.5s; width: 200px; height: 200px; }
+.fire:nth-child(3) { left: 70%; background: #ff0000; animation-delay: 0.8s; }
+
+@keyframes burn {
+    0% { transform: scale(1) translateY(0); opacity: 0.5; }
+    100% { transform: scale(1.3) translateY(-40px); opacity: 0.2; }
+}
+
+/* BLOOD SPLATTER */
+.blood-splatter {
+    position: fixed;
+    width: 150px;
+    height: 150px;
+    background: radial-gradient(circle, #880000 0%, transparent 70%);
+    border-radius: 50%;
+    z-index: -1;
+    opacity: 0.4;
+    animation: splatterPulse 8s infinite alternate;
+}
+
+@keyframes splatterPulse {
+    0% { transform: scale(1) rotate(0deg); opacity: 0.4; }
+    100% { transform: scale(1.2) rotate(10deg); opacity: 0.7; }
+}
+
+.blood-splatter::before {
+    content: "";
+    position: absolute;
+    width: 20px;
+    height: 60px;
+    background: #550000;
+    border-radius: 50%;
+    top: 80%;
+    left: 50%;
+    animation: dripSplatter 3s infinite;
+}
+
+@keyframes dripSplatter {
+    0% { height: 0; opacity: 1; }
+    100% { height: 100px; opacity: 0; }
+}
+
+::placeholder {
+    color: #440000;
+}
+
+select {
+    width: 100%;
+    padding: 10px;
+    background: #111;
+    border: 1px solid #ff0000;
+    color: #0f0;
+    font-family: 'Courier New', Courier, monospace;
+    outline: none;
+    cursor: pointer;
+}
+
+input[type="file"] {
+    border: 1px dashed #ff0000;
+    padding: 5px;
+    font-size: 0.8rem;
+    color: #888;
+}
+
+input[type="file"]::-webkit-file-upload-button {
+    background: #330000;
+    color: #ff0000;
+    border: 1px solid #ff0000;
+    font-family: 'Creepster', cursive;
+    cursor: pointer;
+}
+
+input[type="file"]::-webkit-file-upload-button:hover {
+    background: #ff0000;
+    color: black;
+}
+
+/* REALITY BREAKING EFFECTS */
+@keyframes realityBreak {
+    0%, 100% { transform: scale(1) rotate(0deg); }
+    50% { transform: scale(1.02) rotate(1deg); }
+}
+
+.cracks {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: url('https://www.transparenttextures.com/patterns/shattered-glass.png');
+    pointer-events: none;
+    z-index: 200;
+    opacity: 0.2;
+    animation: crackPulse 10s infinite;
+}
+
+@keyframes crackPulse {
+    0%, 100% { opacity: 0.1; }
+    50% { opacity: 0.3; }
+}
+
+.eye {
+    position: fixed;
+    width: 40px;
+    height: 20px;
+    background: white;
+    border-radius: 50%;
+    z-index: 150;
+    box-shadow: 0 0 20px red;
+    animation: blink 4s infinite;
+    pointer-events: none;
+}
+
+.eye::before {
+    content: "";
+    position: absolute;
+    width: 15px;
+    height: 15px;
+    background: black;
+    border-radius: 50%;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    animation: lookAround 3s infinite;
+}
+
+.eye-1 { top: 15%; left: 15%; animation-delay: 0.5s; }
+.eye-2 { top: 75%; right: 20%; animation-delay: 1.2s; }
+
+@keyframes blink {
+    0%, 90%, 100% { transform: scaleY(1); opacity: 0.8; }
+    95% { transform: scaleY(0); opacity: 0; }
+}
+
+@keyframes lookAround {
+    0%, 100% { transform: translate(-50%, -50%); }
+    25% { transform: translate(-80%, -50%); }
+    75% { transform: translate(-20%, -50%); }
+}
+
+.ghost-text {
+    position: fixed;
+    font-size: 1.5rem;
+    color: rgba(255, 0, 0, 0.3);
+    pointer-events: none;
+    z-index: 50;
+    animation: ghostFloat 6s infinite ease-in-out;
+    text-shadow: 0 0 10px red;
+}
+
+@keyframes ghostFloat {
+    0%, 100% { transform: translate(0, 0); opacity: 0.1; }
+    50% { transform: translate(15px, -20px); opacity: 0.3; }
+}
+
+/* NEW INSANE ELEMENTS */
+.vortex {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    width: 2px;
+    height: 2px;
+    background: white;
+    border-radius: 50%;
+    box-shadow: 0 0 50px 20px #ff00ff;
+    z-index: -1;
+    animation: vortexRotate 20s infinite linear;
+    pointer-events: none;
+}
+
+@keyframes vortexRotate {
+    0% { transform: translate(-50%, -50%) rotate(0deg) scale(1); }
+    100% { transform: translate(-50%, -50%) rotate(360deg) scale(1); }
+}
+
+.formula {
+    position: fixed;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 1.2rem;
+    color: #0f0;
+    text-shadow: 0 0 5px #0f0, 2px 2px #f00;
+    pointer-events: none;
+    z-index: 60;
+    animation: formulaGlitch 3s infinite;
+}
+
+@keyframes formulaGlitch {
+    0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.8; }
+    10% { transform: translate(-10px, 5px) skew(20deg); color: #f0f; }
+    20% { transform: translate(10px, -5px) scaleY(2); color: #0ff; }
+    30% { transform: translate(-5px, 0) rotate(10deg); filter: blur(2px); }
+}
+
+.fake-cursor {
+    position: fixed;
+    width: 20px;
+    height: 20px;
+    background: rgba(255, 0, 0, 0.5);
+    border: 2px solid white;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 999;
+    animation: fakeMove 5s infinite alternate ease-in-out;
+}
+
+@keyframes fakeMove {
+    0% { top: 10%; left: 10%; transform: scale(1); }
+    25% { top: 80%; left: 20%; transform: scale(0.5); }
+    50% { top: 30%; left: 70%; transform: scale(2) rotate(45deg); }
+    75% { top: 60%; left: 40%; transform: scale(1); }
+    100% { top: 90%; left: 90%; transform: scale(0.8); }
+}
+
